@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta name="copyright" content="Copyright © 2026 Muhammad Ibnu Hajar. All Rights Reserved." />
+  <title>Muhammad Ibnu Hajar — Official Bio Link &amp; Portfolio Hub</title>
+  <meta name="description" content="Official Bio Link &amp; Direct Hub of Muhammad Ibnu Hajar — Short-Form Video &amp; Visual Content Specialist, Graphic Designer, Web &amp; UI/UX Developer." />
+
+  <!-- Custom Studio Favicon (MH.) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2317161E' stroke='%23F3C64F' stroke-width='4'/%3E%3Ctext x='32' y='41' text-anchor='middle' fill='%23F3C64F' font-family='monospace' font-weight='800' font-size='26'%3EMH.%3C/text%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#17161E" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="profile" />
+  <meta property="og:title" content="Muhammad Ibnu Hajar — Official Bio Link &amp; Portfolio Hub" />
+  <meta property="og:description" content="Explore Portfolio, ATS Resume/CV, Featured Reels &amp; Visual Works, or Direct WhatsApp/Email Consultation." />
+  <meta property="og:url" content="https://ibnuhajar.vercel.app/bio.html" />
+  <meta property="og:image" content="https://ibnuhajar.vercel.app/og-cover.png" />
+
+  <!-- Google Fonts matching ibnuhajar.vercel.app -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,800;1,900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS & Lucide Icons -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            comic: ['"Barlow Condensed"', 'sans-serif'],
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* =========================================================================
+       IDENTICAL 4 THEMES × 2 MODES (DARK & LIGHT) AS IBNUHAJAR.VERCEL.APP
+    ========================================================================= */
+    :root,
+    [data-theme="ink-paper"][data-mode="dark"],
+    [data-theme="ink-paper"]:not([data-mode="light"]) {
+      --bg-canvas: #17161E;
+      --bg-surface: #22212D;
+      --bg-elevated: #2B2A38;
+      --border-hairline: #09090D;
+      --text-primary: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --accent-primary: #F3C64F;
+      --accent-primary-fg: #09090D;
+      --accent-secondary: #7FB8D8;
+      --grid-line: rgba(255, 255, 255, 0.03);
+      --glow-a: rgba(243, 198, 79, 0.09);
+      --glow-b: rgba(127, 184, 216, 0.07);
+      --card-shadow: 4px 4px 0px #09090D;
+      --card-border-width: 2px;
+    }
+    [data-theme="ink-paper"][data-mode="light"] {
+      --bg-canvas: #FAF7F2;
+      --bg-surface: #FFFFFF;
+      --bg-elevated: #F3EFE6;
+      --border-hairline: #18181B;
+      --text-primary: #18181B;
+      --text-secondary: #3F3F46;
+      --text-muted: #71717A;
+      --accent-primary: #F3C64F;
+      --accent-primary-fg: #18181B;
+      --accent-secondary: #7FB8D8;
+      --grid-line: rgba(24, 24, 27, 0.045);
+      --glow-a: rgba(243, 198, 79, 0.14);
+      --glow-b: rgba(138, 207, 168, 0.14);
+      --card-shadow: 4px 4px 0px #18181B;
+      --card-border-width: 2px;
+    }
+
+    [data-theme="obsidian-champagne"][data-mode="dark"],
+    [data-theme="obsidian-champagne"]:not([data-mode="light"]) {
+      --bg-canvas: #0A0A0C;
+      --bg-surface: #131317;
+      --bg-elevated: #1B1B21;
+      --border-hairline: #27272F;
+      --text-primary: #F4F4F6;
+      --text-secondary: #A1A1AA;
+      --text-muted: #71717A;
+      --accent-primary: #EAB308;
+      --accent-primary-fg: #09090B;
+      --accent-secondary: #38BDF8;
+      --grid-line: rgba(255, 255, 255, 0.03);
+      --glow-a: rgba(234, 179, 8, 0.08);
+      --glow-b: rgba(56, 189, 248, 0.06);
+      --card-shadow: 0 12px 30px -15px rgba(0, 0, 0, 0.7);
+      --card-border-width: 1px;
+    }
+    [data-theme="obsidian-champagne"][data-mode="light"] {
+      --bg-canvas: #F8F7F4;
+      --bg-surface: #FFFFFF;
+      --bg-elevated: #F1EFEA;
+      --border-hairline: #E2DFD7;
+      --text-primary: #18181B;
+      --text-secondary: #52525B;
+      --text-muted: #71717A;
+      --accent-primary: #B45309;
+      --accent-primary-fg: #FFFFFF;
+      --accent-secondary: #0284C7;
+      --grid-line: rgba(24, 24, 27, 0.04);
+      --glow-a: rgba(180, 83, 9, 0.06);
+      --glow-b: rgba(2, 132, 199, 0.05);
+      --card-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+      --card-border-width: 1px;
+    }
+
+    [data-theme="synapse-os"][data-mode="dark"],
+    [data-theme="synapse-os"]:not([data-mode="light"]) {
+      --bg-canvas: #090B10;
+      --bg-surface: #111520;
+      --bg-elevated: #171E2E;
+      --border-hairline: #1E2D4A;
+      --text-primary: #F1F5F9;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --accent-primary: #22D3EE;
+      --accent-primary-fg: #040812;
+      --accent-secondary: #818CF8;
+      --grid-line: rgba(34, 211, 238, 0.04);
+      --glow-a: rgba(34, 211, 238, 0.1);
+      --glow-b: rgba(129, 140, 248, 0.08);
+      --card-shadow: 0 0 24px -12px rgba(34, 211, 238, 0.28);
+      --card-border-width: 1px;
+    }
+    [data-theme="synapse-os"][data-mode="light"] {
+      --bg-canvas: #F1F5F9;
+      --bg-surface: #FFFFFF;
+      --bg-elevated: #E2E8F0;
+      --border-hairline: #CBD5E1;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --accent-primary: #0284C7;
+      --accent-primary-fg: #FFFFFF;
+      --accent-secondary: #4F46E5;
+      --grid-line: rgba(2, 132, 199, 0.05);
+      --glow-a: rgba(2, 132, 199, 0.08);
+      --glow-b: rgba(79, 70, 229, 0.06);
+      --card-shadow: 0 4px 16px -6px rgba(2, 132, 199, 0.14);
+      --card-border-width: 1px;
+    }
+
+    [data-theme="cortex"][data-mode="dark"],
+    [data-theme="cortex"]:not([data-mode="light"]) {
+      --bg-canvas: #0C0A14;
+      --bg-surface: #161324;
+      --bg-elevated: #1F1B33;
+      --border-hairline: #2E284A;
+      --text-primary: #F8FAFC;
+      --text-secondary: #C4B5FD;
+      --text-muted: #8B85A8;
+      --accent-primary: #A78BFA;
+      --accent-primary-fg: #0C0A14;
+      --accent-secondary: #34D399;
+      --grid-line: rgba(167, 139, 250, 0.045);
+      --glow-a: rgba(167, 139, 250, 0.1);
+      --glow-b: rgba(52, 211, 153, 0.07);
+      --card-shadow: 0 12px 28px -14px rgba(167, 139, 250, 0.22);
+      --card-border-width: 1px;
+    }
+    [data-theme="cortex"][data-mode="light"] {
+      --bg-canvas: #F5F3FF;
+      --bg-surface: #FFFFFF;
+      --bg-elevated: #EDE9FE;
+      --border-hairline: #DDD6FE;
+      --text-primary: #1E1B4B;
+      --text-secondary: #4C1D95;
+      --text-muted: #6D28D9;
+      --accent-primary: #7C3AED;
+      --accent-primary-fg: #FFFFFF;
+      --accent-secondary: #059669;
+      --grid-line: rgba(124, 58, 237, 0.05);
+      --glow-a: rgba(124, 58, 237, 0.08);
+      --glow-b: rgba(5, 150, 105, 0.06);
+      --card-shadow: 0 4px 16px -6px rgba(124, 58, 237, 0.12);
+      --card-border-width: 1px;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.28s ease, color 0.28s ease;
+    }
+
+    .editorial-canvas {
+      background-image:
+        radial-gradient(circle at 18% 0%, var(--glow-a), transparent 48%),
+        radial-gradient(circle at 85% 12%, var(--glow-b), transparent 42%),
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+    }
+
+    .t-card {
+      background-color: var(--bg-surface);
+      border-style: solid;
+      border-width: var(--card-border-width);
+      border-color: var(--border-hairline);
+      box-shadow: var(--card-shadow);
+      transition: border-color 0.22s ease, transform 0.22s ease, background-color 0.28s ease, box-shadow 0.22s ease;
+    }
+
+    .t-link-card {
+      background-color: var(--bg-surface);
+      border-style: solid;
+      border-width: var(--card-border-width);
+      border-color: var(--border-hairline);
+      box-shadow: var(--card-shadow);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .t-link-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-primary);
+    }
+    [data-theme="ink-paper"] .t-link-card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px var(--border-hairline);
+    }
+    [data-theme="ink-paper"] .t-link-card:active {
+      transform: translate(1.5px, 1.5px);
+      box-shadow: 2px 2px 0px var(--border-hairline);
+    }
+
+    [data-theme="ink-paper"] .comic-display-font {
+      font-family: 'Barlow Condensed', 'Plus Jakarta Sans', sans-serif;
+      font-style: italic;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .t-elevated { background-color: var(--bg-elevated); border-color: var(--border-hairline); }
+    .t-canvas-box { background-color: var(--bg-canvas); border-color: var(--border-hairline); }
+    .t-border { border-color: var(--border-hairline); }
+    .t-text-primary { color: var(--text-primary); }
+    .t-text-secondary { color: var(--text-secondary); }
+    .t-text-muted { color: var(--text-muted); }
+    .t-accent { color: var(--accent-primary); }
+    .t-accent-sec { color: var(--accent-secondary); }
+
+    .t-btn-primary {
+      background-color: var(--accent-primary);
+      color: var(--accent-primary-fg);
+      transition: opacity 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .t-btn-primary:hover { opacity: 0.94; transform: translateY(-1px); }
+
+    .t-pill-accent {
+      background-color: color-mix(in srgb, var(--accent-primary) 14%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent-primary) 34%, transparent);
+      color: var(--accent-primary);
+    }
+    .t-pill-sec {
+      background-color: color-mix(in srgb, var(--accent-secondary) 14%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent-secondary) 34%, transparent);
+      color: var(--accent-secondary);
+    }
+
+    .fade-up {
+      animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Anti-comot portrait protection */
+    img {
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+      -webkit-user-drag: none;
+    }
+  </style>
+  <script>
+    (function() {
+      try {
+        var t = localStorage.getItem('ibnu_theme_pref') || 'ink-paper';
+        var m = localStorage.getItem('ibnu_mode_pref') || 'dark';
+        document.documentElement.setAttribute('data-theme', t);
+        document.documentElement.setAttribute('data-mode', m);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="editorial-canvas min-h-screen flex flex-col items-center justify-between py-5 px-4 sm:py-8">
+
+  <!-- MAIN BIO LINK CONTAINER (MAX-W-LG EXECUTIVE MOBILE-FIRST) -->
+  <div class="w-full max-w-[480px] space-y-5 fade-up">
+
+    <!-- TOP CONTROL BAR (BRAND MONOGRAM + LANG + MODE + 4 THEMES + SHARE) -->
+    <header class="flex items-center justify-between gap-2">
+      <a href="https://ibnuhajar.vercel.app/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl t-card">
+        <span class="font-mono font-extrabold text-xs t-accent">MH.</span>
+        <span class="font-mono text-[10px] uppercase tracking-wider t-text-muted">Official Hub</span>
+      </a>
+
+      <div class="flex items-center gap-1.5">
+        <!-- Language Toggle (ID / EN) -->
+        <button type="button" onclick="toggleLang()" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl t-card font-mono text-[11px] font-bold t-text-primary" title="Switch Language">
+          <i data-lucide="globe" class="w-3.5 h-3.5 t-accent"></i>
+          <span id="lang-label">EN</span>
+        </button>
+
+        <!-- Dark / Light Mode Toggle -->
+        <button type="button" onclick="toggleMode()" class="p-2 rounded-xl t-card t-text-primary" title="Dark / Light Mode" aria-label="Dark / Light Mode">
+          <i id="mode-icon" data-lucide="moon" class="w-3.5 h-3.5 t-accent"></i>
+        </button>
+
+        <!-- 4 Themes Dropdown -->
+        <div class="relative" id="theme-wrap">
+          <button type="button" onclick="toggleThemeMenu()" class="p-2 rounded-xl t-card t-text-primary" title="Switch Theme" aria-label="Switch Theme">
+            <i data-lucide="palette" class="w-3.5 h-3.5 t-accent"></i>
+          </button>
+          <div id="theme-menu" class="hidden absolute right-0 mt-2 w-60 rounded-2xl t-card p-2 shadow-2xl z-50 text-xs">
+            <div class="px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider t-text-muted border-b t-border mb-1">
+              Studio Themes
+            </div>
+            <button type="button" onclick="setTheme('ink-paper')" class="w-full flex items-center justify-between px-2.5 py-2 rounded-xl hover:opacity-85 text-left">
+              <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-sm border border-black" style="background: linear-gradient(135deg, #F3C64F, #DF7E6B);"></span><span class="font-medium t-text-primary">Ink &amp; Paper</span></span>
+              <span class="font-mono text-[9px] t-accent font-bold">Default</span>
+            </button>
+            <button type="button" onclick="setTheme('obsidian-champagne')" class="w-full flex items-center justify-between px-2.5 py-2 rounded-xl hover:opacity-85 text-left">
+              <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full border t-border" style="background: linear-gradient(135deg, #0A0A0C, #EAB308);"></span><span class="font-medium t-text-primary">Obsidian Champagne</span></span>
+              <span class="font-mono text-[9px] t-text-muted">Luxury</span>
+            </button>
+            <button type="button" onclick="setTheme('synapse-os')" class="w-full flex items-center justify-between px-2.5 py-2 rounded-xl hover:opacity-85 text-left">
+              <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full border t-border" style="background: linear-gradient(135deg, #090B10, #22D3EE);"></span><span class="font-medium t-text-primary">Synapse OS</span></span>
+              <span class="font-mono text-[9px] t-text-muted">Cyber</span>
+            </button>
+            <button type="button" onclick="setTheme('cortex')" class="w-full flex items-center justify-between px-2.5 py-2 rounded-xl hover:opacity-85 text-left">
+              <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full border t-border" style="background: linear-gradient(135deg, #0C0A14, #A78BFA);"></span><span class="font-medium t-text-primary">Cortex</span></span>
+              <span class="font-mono text-[9px] t-text-muted">Neural</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Copy / Share Bio Link -->
+        <button type="button" onclick="shareBioLink()" class="p-2 rounded-xl t-card t-text-primary" title="Share Bio Link" aria-label="Share Bio Link">
+          <i data-lucide="share-2" class="w-3.5 h-3.5 t-accent"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- EXECUTIVE IDENTITY CARD -->
+    <section class="t-card rounded-3xl p-5 sm:p-6 text-center space-y-4 relative overflow-hidden">
+      <!-- Live Status Pill -->
+      <div class="flex justify-center">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full t-pill-sec font-mono text-[10px] font-semibold tracking-wide">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span id="bio-status">OPEN TO WORK • YOGYAKARTA / REMOTE</span>
+        </span>
+      </div>
+
+      <!-- HD Avatar Frame (Loads profile.png from ibnuhajar.vercel.app automatically) -->
+      <div class="relative w-24 h-24 sm:w-28 sm:h-28 mx-auto rounded-2xl overflow-hidden t-canvas-box border-2 t-border shadow-lg">
+        <img
+          id="bio-avatar"
+          src="https://ibnuhajar.vercel.app/Profile.PNG"
+          alt="Muhammad Ibnu Hajar"
+          draggable="false"
+          onerror="this.style.display='none'; document.getElementById('avatar-fallback').classList.remove('hidden');"
+          class="w-full h-full object-cover object-center"
+        />
+        <div id="avatar-fallback" class="hidden w-full h-full flex items-center justify-center font-mono text-2xl font-extrabold t-accent">
+          MH.
+        </div>
+        <div class="absolute inset-0" oncontextmenu="return false;"></div>
+      </div>
+
+      <!-- Name & Verified Badge -->
+      <div class="space-y-1">
+        <div class="inline-flex items-center justify-center gap-1.5">
+          <h1 class="comic-display-font text-2xl sm:text-3xl font-extrabold tracking-tight t-text-primary">
+            Muhammad Ibnu Hajar
+          </h1>
+          <span title="Verified Creator & Developer" class="inline-flex items-center justify-center w-5 h-5 rounded-full t-btn-primary">
+            <i data-lucide="badge-check" class="w-3.5 h-3.5"></i>
+          </span>
+        </div>
+        <p id="bio-role" class="font-mono text-[11px] sm:text-xs font-semibold t-accent">
+          Short-Form Video &amp; Visual Content Specialist • Web &amp; UI/UX
+        </p>
+        <p id="bio-tagline" class="text-xs sm:text-[13px] t-text-secondary leading-relaxed max-w-sm mx-auto pt-1">
+          High-retention manual video editing (CapCut Pro, Premiere Pro, Basic After Effects), Graphic Design (Canva Pro, CorelDRAW, Photoshop), &amp; Web Development.
+        </p>
+      </div>
+
+      <!-- 3 Proof Metrics Bar -->
+      <div class="grid grid-cols-3 gap-2 pt-1">
+        <div class="p-2.5 rounded-xl t-canvas-box border">
+          <div class="font-mono text-sm sm:text-base font-bold t-text-primary">220+</div>
+          <div id="m1-lbl" class="text-[10px] t-text-muted">Videos &amp; Designs</div>
+        </div>
+        <div class="p-2.5 rounded-xl t-canvas-box border">
+          <div class="font-mono text-sm sm:text-base font-bold t-accent">+52%</div>
+          <div id="m2-lbl" class="text-[10px] t-text-muted">Avg. Retention</div>
+        </div>
+        <div class="p-2.5 rounded-xl t-canvas-box border">
+          <div class="font-mono text-sm sm:text-base font-bold t-accent-sec">On-Time</div>
+          <div id="m3-lbl" class="text-[10px] t-text-muted">Measured SLA</div>
+        </div>
+      </div>
+
+      <!-- Quick Role Filter Pills (Personalizes CTA destination) -->
+      <div class="pt-1 space-y-2">
+        <div id="filter-hint" class="font-mono text-[10px] uppercase tracking-wider t-text-muted">
+          Quick Select Your Need:
+        </div>
+        <div class="flex flex-wrap justify-center gap-1.5">
+          <button type="button" onclick="selectNeed('video')" data-need="video" class="need-pill px-2.5 py-1 rounded-lg font-mono text-[10px] font-semibold t-btn-primary">
+            Video Editing
+          </button>
+          <button type="button" onclick="selectNeed('design')" data-need="design" class="need-pill px-2.5 py-1 rounded-lg font-mono text-[10px] t-elevated border t-text-secondary">
+            Graphic Design
+          </button>
+          <button type="button" onclick="selectNeed('web')" data-need="web" class="need-pill px-2.5 py-1 rounded-lg font-mono text-[10px] t-elevated border t-text-secondary">
+            Web &amp; UI/UX
+          </button>
+          <button type="button" onclick="selectNeed('hrd')" data-need="hrd" class="need-pill px-2.5 py-1 rounded-lg font-mono text-[10px] t-elevated border t-text-secondary">
+            HRD / Recruitment
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRIMARY FEATURED ACTION BUTTON (HIGHLIGHTED) -->
+    <a
+      id="primary-cta-link"
+      href="https://ibnuhajar.vercel.app/"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="t-link-card rounded-2xl p-4 flex items-center justify-between gap-3 t-btn-primary group"
+    >
+      <div class="flex items-center gap-3.5 min-w-0">
+        <div class="w-11 h-11 rounded-xl bg-black/15 flex items-center justify-center shrink-0">
+          <i data-lucide="sparkles" class="w-5 h-5"></i>
+        </div>
+        <div class="min-w-0 text-left">
+          <div class="flex items-center gap-1.5">
+            <span class="font-mono text-[10px] uppercase tracking-wider opacity-85 font-bold">FEATURED • FULL PORTFOLIO</span>
+          </div>
+          <div id="cta-main-title" class="text-sm sm:text-base font-extrabold truncate">
+            Explore Full Interactive Portfolio
+          </div>
+          <div id="cta-main-sub" class="text-[11px] opacity-85 truncate">
+            Live Video Player, Canva &amp; Web Previewer, Case Studies
+          </div>
+        </div>
+      </div>
+      <i data-lucide="arrow-up-right" class="w-5 h-5 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
+    </a>
+
+    <!-- CURATED PROFESSIONAL LINKS STACK -->
+    <nav aria-label="Official Portfolio & Contact Links" class="space-y-3">
+
+      <!-- Link 1: ATS CV / Resume -->
+      <a
+        href="https://ibnuhajar.vercel.app/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="t-link-card rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-3 group"
+      >
+        <div class="flex items-center gap-3.5 min-w-0">
+          <div class="w-10 h-10 rounded-xl t-elevated border flex items-center justify-center shrink-0">
+            <i data-lucide="file-text" class="w-4 h-4 t-accent"></i>
+          </div>
+          <div class="min-w-0">
+            <div id="l1-title" class="text-xs sm:text-sm font-bold t-text-primary truncate">
+              Curriculum Vitae / ATS Resume (PDF Ready)
+            </div>
+            <div id="l1-sub" class="text-[11px] t-text-muted truncate">
+              Verified track record, technical stack &amp; Disnakertrans DIY ops
+            </div>
+          </div>
+        </div>
+        <span class="px-2 py-0.5 rounded-md t-pill-accent font-mono text-[10px] font-semibold shrink-0">HRD</span>
+      </a>
+
+      <!-- Link 2: Direct WhatsApp Consultation -->
+      <a
+        id="wa-direct-card"
+        href="https://wa.me/6288233975858?text=Hello%20Muhammad%20Ibnu%20Hajar%2C%20I%20visited%20your%20bio%20link%20and%20would%20like%20to%20discuss%20a%20project%20or%20opportunity."
+        target="_blank"
+        rel="noopener noreferrer nofollow"
+        class="t-link-card rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-3 group"
+      >
+        <div class="flex items-center gap-3.5 min-w-0">
+          <div class="w-10 h-10 rounded-xl t-elevated border flex items-center justify-center shrink-0">
+            <i data-lucide="message-circle" class="w-4 h-4 text-emerald-400"></i>
+          </div>
+          <div class="min-w-0">
+            <div id="l2-title" class="text-xs sm:text-sm font-bold t-text-primary truncate">
+              WhatsApp Fast Response &amp; Private Rate Card
+            </div>
+            <div id="l2-sub" class="text-[11px] t-text-muted truncate">
+              Direct project inquiry, custom quote &amp; interview scheduling
+            </div>
+          </div>
+        </div>
+        <span class="px-2 py-0.5 rounded-md t-pill-sec font-mono text-[10px] font-semibold shrink-0">CHAT</span>
+      </a>
+
+      <!-- Link 3: Digital Store / Templates (nhpixelhive) -->
+      <a
+        href="https://lynk.id/nhpixelhive"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="t-link-card rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-3 group"
+      >
+        <div class="flex items-center gap-3.5 min-w-0">
+          <div class="w-10 h-10 rounded-xl t-elevated border flex items-center justify-center shrink-0">
+            <i data-lucide="shopping-bag" class="w-4 h-4 t-accent"></i>
+          </div>
+          <div class="min-w-0">
+            <div id="l3-title" class="text-xs sm:text-sm font-bold t-text-primary truncate">
+              Digital Store — Planners, Google Sheets &amp; Excel Templates
+            </div>
+            <div id="l3-sub" class="text-[11px] t-text-muted truncate">
+              Ready-to-use productivity trackers, wedding planners &amp; business sheets
+            </div>
+          </div>
+        </div>
+        <span class="px-2 py-0.5 rounded-md t-pill-accent font-mono text-[10px] font-semibold shrink-0">STORE</span>
+      </a>
+
+      <!-- Link 5: Direct Email -->
+      <button
+        type="button"
+        onclick="copyEmailAction()"
+        class="w-full t-link-card rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-3 text-left group"
+      >
+        <div class="flex items-center gap-3.5 min-w-0">
+          <div class="w-10 h-10 rounded-xl t-elevated border flex items-center justify-center shrink-0">
+            <i data-lucide="mail" class="w-4 h-4 t-accent"></i>
+          </div>
+          <div class="min-w-0">
+            <div id="l5-title" class="text-xs sm:text-sm font-bold t-text-primary truncate">
+              Official Business &amp; Recruitment Email
+            </div>
+            <div id="bio-email-text" class="font-mono text-[11px] t-text-muted truncate">
+              ibnuhajarwork.id@gmail.com
+            </div>
+          </div>
+        </div>
+        <span id="copy-badge" class="px-2.5 py-1 rounded-lg t-elevated border font-mono text-[10px] t-text-primary shrink-0">Copy</span>
+      </button>
+
+    </nav>
+
+    <!-- SOCIAL ICON DOCK -->
+    <section class="t-card rounded-2xl p-3.5 flex items-center justify-around gap-2">
+      <a href="https://www.linkedin.com/in/muh-ibnu-hajar19" target="_blank" rel="noopener noreferrer" title="LinkedIn — Muhammad Ibnu Hajar" aria-label="LinkedIn" class="p-2.5 rounded-xl t-canvas-box border t-text-secondary hover:t-accent transition-colors">
+        <i data-lucide="linkedin" class="w-4 h-4"></i>
+      </a>
+      <a href="https://www.instagram.com/ibnu_hajar19" target="_blank" rel="noopener noreferrer" title="Instagram — @ibnu_hajar19" aria-label="Instagram" class="p-2.5 rounded-xl t-canvas-box border t-text-secondary hover:t-accent transition-colors">
+        <i data-lucide="instagram" class="w-4 h-4"></i>
+      </a>
+      <a href="https://www.youtube.com/@ibnuhajarbro" target="_blank" rel="noopener noreferrer" title="YouTube — @ibnuhajarbro" aria-label="YouTube" class="p-2.5 rounded-xl t-canvas-box border t-text-secondary hover:t-accent transition-colors">
+        <i data-lucide="youtube" class="w-4 h-4"></i>
+      </a>
+      <a href="https://wa.me/6288233975858" target="_blank" rel="noopener noreferrer nofollow" title="WhatsApp — +62 882-3397-5858" aria-label="WhatsApp" class="p-2.5 rounded-xl t-canvas-box border t-text-secondary hover:t-accent transition-colors">
+        <i data-lucide="message-circle" class="w-4 h-4"></i>
+      </a>
+      <a href="mailto:ibnuhajarwork.id@gmail.com" title="Email — ibnuhajarwork.id@gmail.com" aria-label="Email" class="p-2.5 rounded-xl t-canvas-box border t-text-secondary hover:t-accent transition-colors">
+        <i data-lucide="mail" class="w-4 h-4"></i>
+      </a>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="text-center space-y-1 pt-1 pb-4">
+      <div class="font-mono text-[11px] t-text-muted">
+        Yogyakarta, Indonesia • <span id="wib-clock">20:10 WIB</span>
+      </div>
+      <div class="font-mono text-[10px] t-text-muted opacity-80">
+        © 2026 Muhammad Ibnu Hajar • All Rights Reserved
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300">
+    <div class="flex items-center gap-2 px-4 py-2.5 rounded-xl t-card shadow-2xl font-mono text-xs t-text-primary whitespace-nowrap">
+      <span class="w-2 h-2 rounded-full" style="background-color: var(--accent-primary);"></span>
+      <span id="toast-msg">Copied</span>
+    </div>
+  </div>
+
+  <script>
+    const BIO_CONFIG = {
+      portfolioUrl: 'https://ibnuhajar.vercel.app/',
+      email: 'ibnuhajarwork.id@gmail.com',
+      waNumber: '6288233975858'
+    };
+
+    let lang = 'en';
+
+    function toggleThemeMenu() {
+      document.getElementById('theme-menu').classList.toggle('hidden');
+    }
+
+    document.addEventListener('click', (e) => {
+      const wrap = document.getElementById('theme-wrap');
+      const menu = document.getElementById('theme-menu');
+      if (wrap && menu && !wrap.contains(e.target)) menu.classList.add('hidden');
+    });
+
+    function setTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      document.getElementById('theme-menu').classList.add('hidden');
+      try { localStorage.setItem('ibnu_theme_pref', theme); } catch (e) {}
+    }
+
+    function toggleMode() {
+      const cur = document.documentElement.getAttribute('data-mode') || 'dark';
+      const next = cur === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-mode', next);
+      const icon = document.getElementById('mode-icon');
+      if (icon) icon.setAttribute('data-lucide', next === 'dark' ? 'moon' : 'sun');
+      try { localStorage.setItem('ibnu_mode_pref', next); } catch (e) {}
+      lucide.createIcons();
+    }
+
+    function selectNeed(key) {
+      document.querySelectorAll('.need-pill').forEach(btn => {
+        if (btn.dataset.need === key) {
+          btn.className = 'need-pill px-2.5 py-1 rounded-lg font-mono text-[10px] font-semibold t-btn-primary';
+        } else {
+          btn.className = 'need-pill px-2.5 py-1 rounded-lg font-mono text-[10px] t-elevated border t-text-secondary';
+        }
+      });
+
+      const waMessages = {
+        video: lang === 'en'
+          ? 'Hello Muhammad Ibnu Hajar, I am interested in your Short-Form Video / Talking Head editing services.'
+          : 'Halo Muhammad Ibnu Hajar, saya tertarik dengan jasa Video Editing (Short-Form / Talking Head).',
+        design: lang === 'en'
+          ? 'Hello Muhammad Ibnu Hajar, I would like to discuss a Graphic Design / Brand Visual project.'
+          : 'Halo Muhammad Ibnu Hajar, saya ingin berdiskusi mengenai proyek Desain Grafis / Branding.',
+        web: lang === 'en'
+          ? 'Hello Muhammad Ibnu Hajar, I would like to inquire about Website / Landing Page development.'
+          : 'Halo Muhammad Ibnu Hajar, saya ingin berkonsultasi mengenai pembuatan Website / Landing Page.',
+        hrd: lang === 'en'
+          ? 'Hello Muhammad Ibnu Hajar, we reviewed your profile and would like to invite you for an interview.'
+          : 'Halo Muhammad Ibnu Hajar, kami telah melihat profil Anda dan ingin mengundang untuk tahap wawancara.'
+      };
+
+      const waCard = document.getElementById('wa-direct-card');
+      if (waCard && waMessages[key]) {
+        waCard.href = `https://wa.me/${BIO_CONFIG.waNumber}?text=${encodeURIComponent(waMessages[key])}`;
+      }
+      showToast(lang === 'en' ? 'WhatsApp inquiry pre-filled for your selection!' : 'Pesan WhatsApp disesuaikan dengan kebutuhan Anda!');
+    }
+
+    function toggleLang() {
+      lang = lang === 'en' ? 'id' : 'en';
+      document.getElementById('lang-label').textContent = lang.toUpperCase();
+      const isEn = lang === 'en';
+
+      document.getElementById('bio-tagline').textContent = isEn
+        ? 'High-retention manual video editing (CapCut Pro, Premiere Pro, Basic After Effects), Graphic Design (Canva Pro, CorelDRAW, Photoshop), & Web Development.'
+        : 'Penyuntingan video manual ber-retensi tinggi (CapCut Pro, Premiere Pro, Basic After Effects), Desain Grafis (Canva Pro, CorelDRAW, Photoshop), & Web Development.';
+
+      document.getElementById('m1-lbl').textContent = isEn ? 'Videos & Designs' : 'Video & Desain';
+      document.getElementById('m2-lbl').textContent = isEn ? 'Avg. Retention' : 'Rata-Rata Retensi';
+      document.getElementById('m3-lbl').textContent = isEn ? 'Measured SLA' : 'Deadline Terukur';
+      document.getElementById('filter-hint').textContent = isEn ? 'Quick Select Your Need:' : 'Pilih Cepat Kebutuhan Anda:';
+
+      document.getElementById('cta-main-title').textContent = isEn ? 'Explore Full Interactive Portfolio' : 'Buka Portofolio Interaktif Lengkap';
+      document.getElementById('cta-main-sub').textContent = isEn ? 'Live Video Player, Canva & Web Previewer, Case Studies' : 'Pemutar Video, Pratinjau Canva & Web, Studi Kasus';
+
+      document.getElementById('l1-title').textContent = isEn ? 'Curriculum Vitae / ATS Resume (PDF Ready)' : 'Curriculum Vitae / CV ATS (Siap Cetak PDF)';
+      document.getElementById('l1-sub').textContent = isEn ? 'Verified track record, technical stack & Disnakertrans DIY ops' : 'Rekam jejak profesional, keahlian teknis & Disnakertrans DIY';
+
+      document.getElementById('l2-title').textContent = isEn ? 'WhatsApp Fast Response & Private Rate Card' : 'WhatsApp Fast Response & Request Rate Card';
+      document.getElementById('l2-sub').textContent = isEn ? 'Direct project inquiry, custom quote & interview scheduling' : 'Konsultasi proyek, penawaran harga privat & jadwal interview';
+
+      document.getElementById('l3-title').textContent = isEn
+        ? 'Digital Store — Planners, Google Sheets & Excel Templates'
+        : 'Digital Store — Template Planner, Google Sheets & Excel';
+      document.getElementById('l3-sub').textContent = isEn
+        ? 'Ready-to-use productivity trackers, wedding planners & business sheets'
+        : 'Template produktivitas, wedding planner & spreadsheet bisnis siap pakai';
+      document.getElementById('l5-title').textContent = isEn ? 'Official Business & Recruitment Email' : 'Email Resmi Bisnis & Rekrutmen HRD';
+    }
+
+    function copyEmailAction() {
+      const tmp = document.createElement('input');
+      tmp.value = BIO_CONFIG.email;
+      document.body.appendChild(tmp);
+      tmp.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(tmp);
+      const badge = document.getElementById('copy-badge');
+      if (badge) {
+        badge.textContent = 'Copied!';
+        setTimeout(() => { badge.textContent = 'Copy'; }, 2000);
+      }
+      showToast('Email copied: ' + BIO_CONFIG.email);
+    }
+
+    function shareBioLink() {
+      const shareUrl = window.location.href;
+      if (navigator.share) {
+        navigator.share({
+          title: 'Muhammad Ibnu Hajar — Official Bio Link',
+          text: 'Short-Form Video & Visual Content Specialist • Web & UI/UX',
+          url: shareUrl
+        }).catch(() => {});
+      } else {
+        const tmp = document.createElement('input');
+        tmp.value = shareUrl;
+        document.body.appendChild(tmp);
+        tmp.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(tmp);
+        showToast(lang === 'en' ? 'Bio link copied to clipboard!' : 'Tautan Bio Link disalin!');
+      }
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      const txt = document.getElementById('toast-msg');
+      if (!el || !txt) return;
+      txt.textContent = msg;
+      el.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('translate-y-20', 'opacity-0'), 2600);
+    }
+
+    function updateClock() {
+      const el = document.getElementById('wib-clock');
+      if (!el) return;
+      const now = new Date();
+      el.textContent = now.toLocaleTimeString('en-GB', { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit', hour12: false }) + ' WIB';
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const mode = document.documentElement.getAttribute('data-mode') || 'dark';
+      const icon = document.getElementById('mode-icon');
+      if (icon) icon.setAttribute('data-lucide', mode === 'dark' ? 'moon' : 'sun');
+      updateClock();
+      setInterval(updateClock, 15000);
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

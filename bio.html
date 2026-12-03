@@ -282,6 +282,30 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
+    /* Additive: Smooth Bidirectional Scroll-Reveal (Zero Stutter, Hover-Safe) */
+    .ibnu-scroll-reveal {
+      opacity: 0;
+      transform: translate3d(0, 14px, 0);
+      transition:
+        opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .ibnu-scroll-reveal.is-revealed {
+      opacity: 1;
+      transform: none;
+    }
+    footer.ibnu-scroll-reveal {
+      opacity: 1;
+      transform: none;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ibnu-scroll-reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+
     /* Anti-comot portrait protection */
     img {
       -webkit-user-select: none;
@@ -292,19 +316,21 @@
   </style>
   <script>
     (function() {
-      try {
-        var t = localStorage.getItem('ibnu_theme_pref') || 'ink-paper';
-        var m = localStorage.getItem('ibnu_mode_pref') || 'dark';
-        document.documentElement.setAttribute('data-theme', t);
-        document.documentElement.setAttribute('data-mode', m);
-      } catch (e) {}
+      function readPref(key, fallback) {
+        try { var v = localStorage.getItem(key); if (v) return v; } catch (e) {}
+        try { var m = document.cookie.match(new RegExp('(?:^|; )' + key + '=([^;]*)')); if (m && m[1]) return decodeURIComponent(m[1]); } catch (e) {}
+        try { var s = sessionStorage.getItem(key); if (s) return s; } catch (e) {}
+        return fallback;
+      }
+      document.documentElement.setAttribute('data-theme', readPref('ibnu_theme_pref', 'ink-paper'));
+      document.documentElement.setAttribute('data-mode', readPref('ibnu_mode_pref', 'dark'));
     })();
   </script>
 </head>
 <body class="editorial-canvas min-h-screen flex flex-col items-center justify-between py-5 px-4 sm:py-8">
 
   <!-- MAIN BIO LINK CONTAINER (MAX-W-LG EXECUTIVE MOBILE-FIRST) -->
-  <div class="w-full max-w-[480px] space-y-5 fade-up">
+  <div class="w-full max-w-[480px] space-y-5">
 
     <!-- TOP CONTROL BAR (BRAND MONOGRAM + LANG + MODE + 4 THEMES + SHARE) -->
     <header class="flex items-center justify-between gap-2">
@@ -472,9 +498,9 @@
     <!-- CURATED PROFESSIONAL LINKS STACK -->
     <nav aria-label="Official Portfolio & Contact Links" class="space-y-3">
 
-      <!-- Link 1: ATS CV / Resume -->
+      <!-- Link 1: ATS CV / Resume (Direct Deep-Link to Tab 04. CV / Resume) -->
       <a
-        href="https://ibnuhajar.vercel.app/"
+        href="https://ibnuhajar.vercel.app/?page=resume"
         target="_blank"
         rel="noopener noreferrer"
         class="t-link-card rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-3 group"
@@ -498,7 +524,7 @@
       <!-- Link 2: Direct WhatsApp Consultation -->
       <a
         id="wa-direct-card"
-        href="https://wa.me/6281234567890?text=Hello%20Muhammad%20Ibnu%20Hajar%2C%20I%20visited%20your%20bio%20link%20and%20would%20like%20to%20discuss%20a%20project%20or%20opportunity."
+        href="https://wa.me/6288233975858?text=Hello%20Muhammad%20Ibnu%20Hajar%2C%20I%20visited%20your%20bio%20link%20and%20would%20like%20to%20discuss%20a%20project%20or%20opportunity."
         target="_blank"
         rel="noopener noreferrer nofollow"
         class="t-link-card rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-3 group"
@@ -557,7 +583,7 @@
               Official Business &amp; Recruitment Email
             </div>
             <div id="bio-email-text" class="font-mono text-[11px] t-text-muted truncate">
-              ibnu.hajar@creative.id
+              ibnuhajarwork.id@gmail.com
             </div>
           </div>
         </div>
@@ -566,22 +592,38 @@
 
     </nav>
 
-    <!-- SOCIAL ICON DOCK -->
+    <!-- SOCIAL ICON DOCK (OFFICIAL LINKS & CRISP INLINE SVG LOGOS) -->
     <section class="t-card rounded-2xl p-3.5 flex items-center justify-around gap-2">
-      <a href="https://ibnuhajar.vercel.app/" target="_blank" rel="noopener noreferrer" title="Portfolio Website" aria-label="Portfolio Website" class="p-2.5 rounded-xl t-canvas-box border t-text-secondary hover:t-accent transition-colors">
-        <i data-lucide="globe" class="w-4 h-4"></i>
+      <a href="https://www.linkedin.com/in/muh-ibnu-hajar19" target="_blank" rel="noopener noreferrer nofollow" title="LinkedIn — muh-ibnu-hajar19" aria-label="LinkedIn" class="p-2.5 rounded-xl t-canvas-box border t-text-secondary hover:t-accent transition-colors inline-flex items-center justify-center">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true">
+          <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+          <rect width="4" height="12" x="2" y="9"></rect>
+          <circle cx="4" cy="4" r="2"></circle>
+        </svg>
       </a>
-      <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer nofollow" title="WhatsApp" aria-label="WhatsApp" class="p-2.5 rounded-xl t-canvas-box border t-text-secondary hover:t-accent transition-colors">
-        <i data-lucide="phone" class="w-4 h-4"></i>
+      <a href="https://www.youtube.com/@ibnuhajarbro" target="_blank" rel="noopener noreferrer nofollow" title="YouTube — @ibnuhajarbro" aria-label="YouTube" class="p-2.5 rounded-xl t-canvas-box border t-text-secondary hover:t-accent transition-colors inline-flex items-center justify-center">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true">
+          <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"></path>
+          <path d="m10 15 5-3-5-3z"></path>
+        </svg>
       </a>
-      <a href="mailto:ibnu.hajar@creative.id" title="Email" aria-label="Email" class="p-2.5 rounded-xl t-canvas-box border t-text-secondary hover:t-accent transition-colors">
-        <i data-lucide="at-sign" class="w-4 h-4"></i>
+      <a href="https://www.instagram.com/ibnu_hajar19" target="_blank" rel="noopener noreferrer nofollow" title="Instagram — @ibnu_hajar19" aria-label="Instagram" class="p-2.5 rounded-xl t-canvas-box border t-text-secondary hover:t-accent transition-colors inline-flex items-center justify-center">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true">
+          <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+          <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+        </svg>
       </a>
-      <a href="https://ibnuhajar.vercel.app/" target="_blank" rel="noopener noreferrer" title="Showreel & Video" aria-label="Showreel & Video" class="p-2.5 rounded-xl t-canvas-box border t-text-secondary hover:t-accent transition-colors">
-        <i data-lucide="play" class="w-4 h-4"></i>
+      <a href="https://wa.me/6288233975858" target="_blank" rel="noopener noreferrer nofollow" title="WhatsApp — +62 882-3397-5858" aria-label="WhatsApp" class="p-2.5 rounded-xl t-canvas-box border t-text-secondary hover:t-accent transition-colors inline-flex items-center justify-center">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true">
+          <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path>
+        </svg>
       </a>
-      <a href="https://ibnuhajar.vercel.app/" target="_blank" rel="noopener noreferrer" title="Client Reviews" aria-label="Client Reviews" class="p-2.5 rounded-xl t-canvas-box border t-text-secondary hover:t-accent transition-colors">
-        <i data-lucide="star" class="w-4 h-4"></i>
+      <a href="mailto:ibnuhajarwork.id@gmail.com" title="Email — ibnuhajarwork.id@gmail.com" aria-label="Email" class="p-2.5 rounded-xl t-canvas-box border t-text-secondary hover:t-accent transition-colors inline-flex items-center justify-center">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true">
+          <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+        </svg>
       </a>
     </section>
 
@@ -608,11 +650,24 @@
   <script>
     const BIO_CONFIG = {
       portfolioUrl: 'https://ibnuhajar.vercel.app/',
-      email: 'ibnu.hajar@creative.id',
-      waNumber: '6281234567890'
+      email: 'ibnuhajarwork.id@gmail.com',
+      waNumber: '6288233975858'
     };
 
-    let lang = 'en';
+    function writePref(key, val) {
+      try { localStorage.setItem(key, val); } catch (e) {}
+      try { sessionStorage.setItem(key, val); } catch (e) {}
+      try { document.cookie = key + '=' + encodeURIComponent(val) + '; path=/; max-age=31536000; SameSite=Lax'; } catch (e) {}
+    }
+
+    function readPref(key, fallback) {
+      try { const v = localStorage.getItem(key); if (v) return v; } catch (e) {}
+      try { const m = document.cookie.match(new RegExp('(?:^|; )' + key + '=([^;]*)')); if (m && m[1]) return decodeURIComponent(m[1]); } catch (e) {}
+      try { const s = sessionStorage.getItem(key); if (s) return s; } catch (e) {}
+      return fallback;
+    }
+
+    let lang = readPref('ibnu_bio_lang_pref', 'en');
 
     function toggleThemeMenu() {
       document.getElementById('theme-menu').classList.toggle('hidden');
@@ -626,18 +681,23 @@
 
     function setTheme(theme) {
       document.documentElement.setAttribute('data-theme', theme);
-      document.getElementById('theme-menu').classList.add('hidden');
-      try { localStorage.setItem('ibnu_theme_pref', theme); } catch (e) {}
+      const menu = document.getElementById('theme-menu');
+      if (menu) menu.classList.add('hidden');
+      writePref('ibnu_theme_pref', theme);
+    }
+
+    function applyBioMode(mode) {
+      document.documentElement.setAttribute('data-mode', mode);
+      const icon = document.getElementById('mode-icon');
+      if (icon) icon.setAttribute('data-lucide', mode === 'dark' ? 'moon' : 'sun');
+      writePref('ibnu_mode_pref', mode);
+      if (window.lucide) lucide.createIcons();
     }
 
     function toggleMode() {
       const cur = document.documentElement.getAttribute('data-mode') || 'dark';
       const next = cur === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-mode', next);
-      const icon = document.getElementById('mode-icon');
-      if (icon) icon.setAttribute('data-lucide', next === 'dark' ? 'moon' : 'sun');
-      try { localStorage.setItem('ibnu_mode_pref', next); } catch (e) {}
-      lucide.createIcons();
+      applyBioMode(next);
     }
 
     function selectNeed(key) {
@@ -671,8 +731,9 @@
       showToast(lang === 'en' ? 'WhatsApp inquiry pre-filled for your selection!' : 'Pesan WhatsApp disesuaikan dengan kebutuhan Anda!');
     }
 
-    function toggleLang() {
-      lang = lang === 'en' ? 'id' : 'en';
+    function applyBioLang(targetLang) {
+      lang = (targetLang === 'id') ? 'id' : 'en';
+      writePref('ibnu_bio_lang_pref', lang);
       document.getElementById('lang-label').textContent = lang.toUpperCase();
       const isEn = lang === 'en';
 
@@ -701,6 +762,10 @@
         ? 'Ready-to-use productivity trackers, wedding planners & business sheets'
         : 'Template produktivitas, wedding planner & spreadsheet bisnis siap pakai';
       document.getElementById('l5-title').textContent = isEn ? 'Official Business & Recruitment Email' : 'Email Resmi Bisnis & Rekrutmen HRD';
+    }
+
+    function toggleLang() {
+      applyBioLang(lang === 'en' ? 'id' : 'en');
     }
 
     function copyEmailAction() {
@@ -755,13 +820,59 @@
       el.textContent = now.toLocaleTimeString('en-GB', { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit', hour12: false }) + ' WIB';
     }
 
+    function restoreBioPrefs() {
+      const savedTheme = readPref('ibnu_theme_pref', 'ink-paper');
+      const savedMode = readPref('ibnu_mode_pref', 'dark');
+      document.documentElement.setAttribute('data-theme', savedTheme);
+      applyBioMode(savedMode);
+      applyBioLang(readPref('ibnu_bio_lang_pref', 'en'));
+    }
+
+    window.addEventListener('pageshow', restoreBioPrefs);
+    window.addEventListener('storage', (ev) => {
+      if (ev.key === 'ibnu_theme_pref' || ev.key === 'ibnu_mode_pref') restoreBioPrefs();
+    });
+
     document.addEventListener('DOMContentLoaded', () => {
-      const mode = document.documentElement.getAttribute('data-mode') || 'dark';
-      const icon = document.getElementById('mode-icon');
-      if (icon) icon.setAttribute('data-lucide', mode === 'dark' ? 'moon' : 'sun');
+      restoreBioPrefs();
       updateClock();
       setInterval(updateClock, 15000);
-      lucide.createIcons();
+      if (window.lucide) lucide.createIcons();
+
+      // Smooth 60fps Bidirectional Scroll-Reveal (Hysteresis Reset, Zero Stutter)
+      const targets = Array.from(document.querySelectorAll('section, #primary-cta-link, nav > a, nav > button'));
+      targets.forEach((el) => el.classList.add('ibnu-scroll-reveal'));
+
+      let rafPending = false;
+      function evalBioScroll() {
+        rafPending = false;
+        const vh = window.innerHeight || document.documentElement.clientHeight || 800;
+        const atBottom = (window.scrollY + vh) >= (document.documentElement.scrollHeight - 80);
+        for (let i = 0; i < targets.length; i++) {
+          const el = targets[i];
+          if (atBottom) {
+            el.classList.add('is-revealed');
+            continue;
+          }
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= vh * 0.95 && rect.bottom >= 0) {
+            el.classList.add('is-revealed');
+          } else if (rect.top > vh + 80) {
+            el.classList.remove('is-revealed');
+          }
+        }
+      }
+
+      function onScroll() {
+        if (!rafPending) {
+          rafPending = true;
+          requestAnimationFrame(evalBioScroll);
+        }
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll, { passive: true });
+      evalBioScroll();
     });
   </script>
 </body>
